@@ -1,26 +1,58 @@
-# 门店管家
+# 门店管家 v2.3.1
 
-Windows 单机进销存工具，使用 SQLite 本地账套。本仓库只发布程序包、校验文件和更新说明，不包含私有源码或经营数据。
+面向门店日常经营的 Windows 单机进销存软件，使用 SQLite 本地账套。**Modern 为默认主界面**，支持经营总览、POS 收银、商品与库存、采购销售、客户供应商、资金结算、报表及保修档案；Classic 保留为同业务核心的兼容备用程序。
 
-[下载最新版本](https://github.com/wanglanaaa/Store-Manager-Releases/releases/latest)
+本仓库仅发布程序包、校验文件、更新说明及合成数据截图，不包含私有源码或经营数据。GitHub 自动生成的 “Source code” 压缩包仅包含本发行仓库的说明及截图，请下载下方程序 ZIP。
 
-## v2.2.1
+## 最新下载：V2.3.1 · 2026-11-29 构建
 
-[下载 Windows x64 程序包](https://github.com/wanglanaaa/Store-Manager-Releases/releases/download/v2.2.1/StoreManager-v2.2.1-win-x64.zip) · [SHA-256 校验文件](https://github.com/wanglanaaa/Store-Manager-Releases/releases/download/v2.2.1/StoreManager-v2.2.1-win-x64.zip.sha256) · [完整更新说明](https://github.com/wanglanaaa/Store-Manager-Releases/releases/tag/v2.2.1)
+[查看发布说明及全部附件](https://github.com/wanglanaaa/Store-Manager-Releases/releases/tag/v2.3.1)
 
-完整解压后运行 `StoreManager.WinForms.exe`，无需安装 Python 或 .NET。请勿只复制 exe；包内提供中文使用说明和文件校验清单。
+| 程序 | 下载 | 启动文件 |
+| --- | --- | --- |
+| Modern 主程序（推荐） | [Windows x64 ZIP](https://github.com/wanglanaaa/Store-Manager-Releases/releases/download/v2.3.1/StoreManager-Modern-v2.3.1-20261129-win-x64.zip) · [SHA-256](https://github.com/wanglanaaa/Store-Manager-Releases/releases/download/v2.3.1/StoreManager-Modern-v2.3.1-20261129-win-x64.zip.sha256) | `StoreManager.ModernUI.exe` |
+| Classic 兼容备用 | [Windows x64 ZIP](https://github.com/wanglanaaa/Store-Manager-Releases/releases/download/v2.3.1/StoreManager-Classic-Backup-v2.3.1-20261129-win-x64.zip) · [SHA-256](https://github.com/wanglanaaa/Store-Manager-Releases/releases/download/v2.3.1/StoreManager-Classic-Backup-v2.3.1-20261129-win-x64.zip.sha256) | `StoreManager.WinForms.exe` |
 
-Release 自动生成的 Source code 压缩包只包含本发布仓库的说明文件，请选择 Windows 程序包。更新前先备份账套，关闭软件，将新版解压到独立文件夹，再按对应版本说明打开原账套。
+完整解压到固定、可写的目录后运行，无需另装 Python 或 .NET。两包分别解压，不混用文件，不同时写入同一账套。包内提供使用说明和 `SHA256SUMS.txt`。
 
-- 批次成本、默认先进先出与手选实际批次，可在同单任意顺序混用，成本和金额显示两位小数。
-- 多份出库草稿可暂存、调用、修改及扫码，确认实销或赊销后才扣库存并登记账款。
-- 入库扫码自动匹配已有商品，同条件的手动和扫码明细可累计数量并撤销；库存筛选和收银批次操作同步完善。
-- 紧凑按钮、统一清空入口及清晰的蓝黑配色出库单。
+程序版本保持 **2.3.1**，本次文件名以 `20261129` 区分；旧标签及旧附件保留。已使用 2.3.1 的用户需手动下载本次构建，“检查更新”不会提示同版本重新构建；软件不自动下载或安装。
 
-首次打开兼容的旧管理账套时，先备份再升级为 v5。原正库存作为历史均价期初批次保留，不重算旧单据或反推原采购批次；回退旧程序需使用升级前备份。
+## 本次改进
 
-草稿独立保存在账套旁的 `.sale-drafts.sqlite3` 文件，账套单文件备份不包含草稿。需要保留或移动时，关闭程序后将账套与对应草稿文件一起保留，不混用其他账套或不同备份时点的草稿。
+- 统一 Modern 字体、色彩、表格及状态标签，提升字段名称、实际内容与主要金额的可读性。
+- 修复右侧详情面板的内容高度、长文本换行与滚动，保留已有标题和底部操作区。
+- 继续使用公共金额语义样式，保留本版已有的单据更正、采购销售和结算能力。
+- 本次仅调整 Modern UI，Classic、业务计算与数据库结构沿用原有实现。
 
-程序包不含账套或经营数据；现场扫码枪、打印机及不同 DPI 的效果请结合实际设备核对。主窗口“检查更新”只查询版本、显示说明并打开下载页，不自动安装。
+## 界面预览
 
-本次修复无条码退货二次确认、历史入库后分配条码的退货，并按剩余库存限制采购可退数量；增加同一 Windows 登录会话内的单实例保护。
+以下截图于 2026-11-29 由实际 WinForms 控件绘制，使用全新合成账套；商品、客户、单据及金额均为虚构演示数据。真实显示环境为 1920×1080、125% DPI，其他真实 DPI 仍需对应环境人工验收。
+
+**经营总览**
+
+![Modern 经营总览](docs/images/overview.png)
+
+<details>
+<summary>查看更多：库存、POS 收银、客户应收</summary>
+
+**商品与库存**
+
+![Modern 库存管理](docs/images/inventory.png)
+
+**POS 收银**
+
+![Modern POS 收银](docs/images/checkout.png)
+
+**客户应收与收退款**
+
+![Modern 客户应收](docs/images/receivables.png)
+
+</details>
+
+## 账套与备份
+
+首次使用可新建空白账套；使用旧账套时，优先通过“从旧账套创建副本”保留原件，再在新工作副本上完成兼容检查、备份及必要升级。进入后核对账套完整路径及工作状态。
+
+主库备份不包含未出库销售草稿。先暂存草稿并退出程序，将 `<主库完整路径>.sale-drafts.sqlite3` 与同一时点主库配套保留；详细恢复步骤见包内使用说明。不要用旧版软件直接写入不兼容的新版账套，回退时使用升级前备份。
+
+发行包仅含程序、运行依赖、说明和校验文件，不包含账套、草稿、凭据、测试数据、开发工具或调试符号。
