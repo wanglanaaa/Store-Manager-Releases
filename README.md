@@ -1,29 +1,38 @@
-# 门店管家 v2.3.4
+# 门店管家 V2.3.5
 
-面向门店日常经营的 Windows 单机进销存软件，使用 SQLite 本地账套。Modern 是推荐主界面，提供经营总览、POS 收银、商品与库存、采购销售、客户供应商、资金结算、统计报表及保修档案。Classic 是兼容备用程序。
+Windows单机进销存与POS收银软件，采用C# / .NET 9 Windows Forms和SQLite本地账套。Modern提供经营总览、商品库存、采购销售、客户供应商、应收应付、资金结算、保修档案、经营报表与利润分析。
 
-本仓库提供程序包、校验文件和发布说明。请在发布页选择 Windows x64 程序 ZIP。
+## 下载
 
-## 下载与启动
+- [Modern V2.3.5 Windows x64便携版](https://github.com/wanglanaaa/Store-Manager-Releases/releases/download/v2.3.5/StoreManager-Modern-v2.3.5-win-x64.zip)
+- [V2.3.5发行说明](https://github.com/wanglanaaa/Store-Manager-Releases/releases/tag/v2.3.5)
+- [历史发行](https://github.com/wanglanaaa/Store-Manager-Releases/releases)
 
-[下载 v2.3.4 正式版](https://github.com/wanglanaaa/Store-Manager-Releases/releases/tag/v2.3.4) · [历史版本](https://github.com/wanglanaaa/Store-Manager-Releases/releases)
+完整解压后运行StoreManager.ModernUI.exe，无需额外安装.NET Runtime。保留全部依赖，程序和账套分开存放。本次公开发行仅提供Modern ZIP；包内有SHA256SUMS.txt，不单独上传SHA256文件。
 
-| 程序 | 下载 | 启动文件 |
-| --- | --- | --- |
-| Modern 主程序（推荐） | [ZIP](https://github.com/wanglanaaa/Store-Manager-Releases/releases/download/v2.3.4/StoreManager-Modern-v2.3.4-win-x64.zip) · [SHA-256](https://github.com/wanglanaaa/Store-Manager-Releases/releases/download/v2.3.4/StoreManager-Modern-v2.3.4-win-x64.zip.sha256) | `StoreManager.ModernUI.exe` |
-| Classic 兼容备用 | [ZIP](https://github.com/wanglanaaa/Store-Manager-Releases/releases/download/v2.3.4/StoreManager-Classic-Backup-v2.3.4-win-x64.zip) · [SHA-256](https://github.com/wanglanaaa/Store-Manager-Releases/releases/download/v2.3.4/StoreManager-Classic-Backup-v2.3.4-win-x64.zip.sha256) | `StoreManager.WinForms.exe` |
+## V2.3.5更新
 
-两包分别完整解压到固定、可写的目录。无需另装 Python 或 .NET。包内提供使用说明和 `SHA256SUMS.txt`，发布附件中另有 ZIP 的 `.sha256` 校验文件。通过“检查更新”可查看已发布新版并打开下载页。
+- 优化搜索、筛选及分页，搜索结果跨页持续生效，导出与有效筛选一致。
+- 统一日期范围预设和自定义筛选；精简刷新、重置和重复查询入口，支持F5保条件刷新及Ctrl+F定位搜索。
+- 表头支持全部有效筛选结果跨页全选/取消，部分选择状态明确，取消全选保留搜索和日期。
+- 整合批量结清与批量结算，支持逐笔金额及总额自动分配，统一收款、退款、付款和收回退款；不同对象/资金方向继续受原保护约束。
+- 双击或Enter打开详情，单据修改/更正和本单资金流水入口整合，客户完整资金流水保留。
+- 精简管理工具栏和共享模板；24个代表性页面/实例按钮162→89，减少73个（约45.1%），不是整个应用所有按钮总数。
+- 标签重置清除全部跨筛选累积选择，包括隐藏选择，并保留打印份数。
+- 原有资金事务、权限、数据一致性及账套保护保持；F13最终人工验收13/13通过。
 
-## 本次改进
+## 界面维护
 
-- 商品管理支持零库存筛选，POS 分类随商品变更同步，重置筛选时保留购物车，结算支持逐商品设置保修截止日。
-- 采购和销售列表显示备注，管理页右侧突出商品、关联业务和完整备注。销售管理和客户应收的利润列可按需显示。
-- 采购、销售和资金结算导出包含全部符合筛选条件的单据。经营总览标明统计日期范围及无业务数据的状态。
-- 改进旧账套副本兼容检查、工作账套路径重新绑定及手动备份恢复。
+从V2.3.5开始Modern为唯一主动维护的界面，本次不再提供Classic新版本发行包；历史Classic版本与历史发行继续保留。
+
+F04销售日期及成本批次更正延期至V2.3.6，待专项分析及开发，不属于本次已实现功能。
 
 ## 账套与备份
 
-升级前先退出旧程序，保存主库和配套未出库销售草稿。主库备份不会包含 `<主库完整路径>.sale-drafts.sqlite3`，请退出程序后单独保留同一时点的草稿文件。工作账套与程序分开存放。打开新版后，在“账套与维护”检查当前账套完整路径和工作状态。
+更新前备份主账套与配套未出库销售草稿，退出旧程序后解压到新目录。使用旧账套可创建独立工作副本，保留源文件；不要直接编辑备份原件。工作账套移动/改名或恢复时按程序提示核对路径。
 
-使用旧账套时，通过“从旧账套创建副本”保留原件，在独立新文件上按提示完成必要升级。恢复备份时选择新的工作文件路径。Modern 和 Classic 请分开运行，避免同时写入同一个账套。回退旧版本时使用升级前备份。
+主库备份不包含销售草稿侧库。退出程序后，将完整主库路径后附加.sale-drafts.sqlite3的侧库与同一时点主库配套保存。恢复到新的主库路径时只使用同源草稿，不覆盖或合并现有侧库。
+
+Modern与历史Classic不得同时写入同一账套。回退使用升级前备份，不用旧程序直接写不兼容账套。程序包不包含真实或合成账套、用户数据、源码及测试工具。
+
+本仓库仅提供程序包与公开说明，源码、开发文档及新产品图片保留在私有仓库。本次按授权仅确认公开发布状态和下载入口，不执行公开文件完整性校验。真实100%/150% DPI、跨屏、实体打印及完整历史账套验证不列为通过。
