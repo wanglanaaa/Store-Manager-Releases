@@ -1,22 +1,29 @@
-门店管家 Modern V2.4.0
+门店管家 Modern V2.4.1
 
 Windows单机进销存与POS收银软件。Modern提供经营总览、商品库存、采购销售、客户供应商、应收应付、资金结算、报表与保修档案。
 
 下载
-Modern V2.4.0 Windows x64便携版：
-https://github.com/wanglanaaa/Store-Manager-Releases/releases/download/v2.4.0/StoreManager-Modern-v2.4.0-win-x64.zip
+Modern V2.4.1 Windows x64便携版：
+https://github.com/wanglanaaa/Store-Manager-Releases/releases/download/v2.4.1/StoreManager-Modern-v2.4.1-win-x64.zip
 ZIP的SHA-256校验文件：
-https://github.com/wanglanaaa/Store-Manager-Releases/releases/download/v2.4.0/StoreManager-Modern-v2.4.0-win-x64.zip.sha256
+https://github.com/wanglanaaa/Store-Manager-Releases/releases/download/v2.4.1/StoreManager-Modern-v2.4.1-win-x64.zip.sha256
 本版发行说明：
-https://github.com/wanglanaaa/Store-Manager-Releases/releases/tag/v2.4.0
+https://github.com/wanglanaaa/Store-Manager-Releases/releases/tag/v2.4.1
 历史发行：
 https://github.com/wanglanaaa/Store-Manager-Releases/releases
 
-ZIP大小：55,372,321字节。
-ZIP SHA-256：31C1214AE2D6DD6B6F42A5E70D0853EBC39C579278D1093090899C7260C24190
-完整解压后运行StoreManager.ModernUI.exe，无需额外安装.NET Runtime。保留全部运行依赖，程序与经营账套分开存放。本版提供与已验证私有发行完全相同的Modern ZIP和独立SHA-256文件，不重新构建或改变程序包。
+ZIP大小：55,407,309字节。
+ZIP SHA-256：0C4D95A02E5007735C707C4746C96E5B28C6B05B9FE337DB85873FC0540E57DA
+完整解压后运行StoreManager.ModernUI.exe，无需额外安装.NET Runtime。保留全部运行依赖，程序与账套分开存放。公开提供与已验证私有发行完全相同的Modern ZIP和独立SHA-256文件，不重新构建或改变程序包。
 
-V2.4.0更新
+V2.4.1更新
+采购、普通出库及POS连续扫码优化，精确识别完整条码及内部码，串行处理并保留有效分配；失败提示不会被后续成功覆盖。
+采购相同业务条件合并、不同成本独立行；修复行序、成本批次及新增单位摘要。
+统一四个代表录单窗口及局部交互。采购默认赊购并主动选择供应商；销售及POS结算补选仅回填，保留最终保存确认。
+POS默认微信，金额与优惠同行、日期默认折叠；修复窄窗滚动尾部与大金额裁剪，保留金额精度和手动调宽。
+RC人工5/5已确认通过，功能冻结。历史布局告警4/4/4/62及非零退出保留；真实100%/150% DPI、跨屏、实体扫码枪、实体打印及其余未专项验证环境接受为非阻断，不记为通过。
+
+V2.4.0更新（历史）
 采购、普通销售及POS持续显示当前业务对象；新建采购默认赊购并要求主动选择供应商，未选对象不能录入或保存。
 散客现款与正式客户赊销规则保持；有明细更换对象须确认，取消保留原对象及明细，POS成交后下一笔重新选择客户。
 修复有效对象或结算方式变化后的旧提示残留；销售自动成本批次显示“自动分配”，保留完整提示及原成本计算。
@@ -39,4 +46,4 @@ Modern为唯一主动维护界面；Classic冻结，本版不提供Classic新包
 F05采购单据更正及原暂缓事项继续保留；历史批次弹层高度问题、未分配采购退货的特定UI选择缺口和历史账套异常不因本版发布自动消除。
 
 本仓库仅提供程序包、校验文件和公开说明，源码及其历史、开发记录保持私有；程序包不包含账套、用户数据、源码或测试工具。本次不新增公开截图。
-包内说明保留私有发行时的下载来源描述；本次公开同步以本页和发行说明为准。内置检查更新通过公开发行源查询，正式发布后可识别V2.4.0，更新仍需手动下载解压。
+本次公开同步以本页和发行说明为准。内置检查更新通过公开发行源查询，正式发布后可识别V2.4.1，更新仍需手动下载解压。
