@@ -1,38 +1,34 @@
-门店管家 Modern V2.4.2
+门店管家 Modern V2.4.3
 
 Windows单机进销存与POS收银软件。Modern提供经营总览、商品库存、采购销售、客户供应商、应收应付、资金结算、报表与保修档案。
 
 下载
-Modern V2.4.2 Windows x64便携版：
-https://github.com/wanglanaaa/Store-Manager-Releases/releases/download/v2.4.2/StoreManager-Modern-v2.4.2-win-x64.zip
+Modern V2.4.3 Windows x64便携版：
+https://github.com/wanglanaaa/Store-Manager-Releases/releases/download/v2.4.3/StoreManager-Modern-v2.4.3-win-x64.zip
 ZIP的SHA-256校验文件：
-https://github.com/wanglanaaa/Store-Manager-Releases/releases/download/v2.4.2/StoreManager-Modern-v2.4.2-win-x64.zip.sha256
+https://github.com/wanglanaaa/Store-Manager-Releases/releases/download/v2.4.3/StoreManager-Modern-v2.4.3-win-x64.zip.sha256
 本版发行说明：
-https://github.com/wanglanaaa/Store-Manager-Releases/releases/tag/v2.4.2
+https://github.com/wanglanaaa/Store-Manager-Releases/releases/tag/v2.4.3
 历史发行：
 https://github.com/wanglanaaa/Store-Manager-Releases/releases
 
-ZIP 大小为 55,446,799 字节。
+ZIP 大小为 55,451,323 字节。
 
-SHA-256  3FD0ACAB346AE7B2A4F7AB0484EC939B1BBEFFAAA8953BF5DF3AA4016D201A77
+SHA-256  F4A16741965C06308CE9147193362B64859294AFD25D318BAB08A1E57D5273B2
 
-V2.4.2 更新
+V2.4.3 更新
 
-收银与结算
-收银台将扫码搜索和常用操作放在左侧，客户信息、库存提醒和保存结果集中在当前订单上方。较长的提醒可以滚动查看。
-结算窗口分为商品明细和收款信息两栏，方便核对保修、毛利、日期、优惠及应收金额。缩小窗口时仍可使用底部操作。
+金额与数量录入
+修复输入小数时数字顺序异常、内容被提前格式化的问题。金额框可在编辑时清空并重新输入，留空离开时恢复上次确认的值。需要设为零时，请在允许的范围内输入 0。
+金额框使用手动输入，上下键和滚轮不会改变金额。带加减按钮的数量框保留上下键及两侧按钮。
 
-单据与资料管理
-采购、销售、商品和设备等窗口的录入框与表格更整齐。日期选择按钮悬停时显示更稳定。
-相关操作按用途分组。窗口较窄时，可在相应菜单或“更多”中查找操作。
-批量结算时，缩小窗口仍可核对分配明细，向下滚动可查看结算渠道和备注。
-
-账套与导航
-标题栏显示程序版本和当前账套。通过顶部图标可展开或收起导航。
-日常工作账套可在“账套与维护”中查看完整路径、写入范围和销售草稿说明。只读和隔离测试模式仍保留醒目标识。
+结算与页面稳定性
+修复窄窗结算时输入框边缘可能出现残影、底边显示不完整的问题。
+修复收银、商品、库存、销售与采购页面在关闭过程中重复释放资源时可能出现的异常。
 
 使用提示
-请先备份账套和未完成的销售草稿，再将压缩包完整解压到新目录，运行 StoreManager.ModernUI.exe。无需另装运行环境。请将账套与程序分开存放，开始录单前核对当前账套。
+请先备份账套及未完成的销售草稿，将压缩包完整解压到新目录，运行 StoreManager.ModernUI.exe。无需另装 .NET。
+请将账套与程序分开存放，开始录单前核对当前账套和路径。
 
 使用与保护
 更新前备份账套及配套未出库销售草稿，退出旧程序，再完整解压新程序。安装新版不会自动切换经营账套。
